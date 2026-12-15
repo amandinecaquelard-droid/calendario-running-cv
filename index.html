@@ -199,6 +199,102 @@
     // Aquí añadiremos las carreras del calendario.
     const carreras = [];
 
+const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSzdUSheBeauLKI2vPfnp3PuuksH97t4yCnOjL3znYmv9uGHkVxBc5C5BafV4b7xCQ3uzu7syfMhB2I/pub?gid=0&single=true&output=csv";
+
+function separarCSV(texto) {
+  const filas = [];
+  let fila = [];
+  let campo = "";
+  let comillas = false;
+
+  for (let i = 0; i < texto.length; i++) {
+    const caracter = texto[i];
+
+    if (caracter === '"' && comillas && texto[i + 1] === '"') {
+      campo += '"';
+      i++;
+    } else if (caracter === '"') {
+      comillas = !comillas;
+    } else if (caracter === "," && !comillas) {
+      fila.push(campo);
+      campo = "";
+    } else if ((caracter === "\n" || caracter === "\r") && !comillas) {
+      if (caracter === "\r" && texto[i + 1] === "\n") i++;
+      fila.push(campo);
+      if (fila.some(valor => valor.trim() !== "")) filas.push(fila);
+      fila = [];
+      campo = "";
+    } else {
+      campo += caracter;
+    }
+  }
+
+  fila.push(campo);
+  if (fila.some(valor => valor.trim() !== "")) filas.push(fila);
+
+  return filas;
+}
+
+function normalizarFecha(valor) {
+  valor = valor.trim();
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(valor)) return valor;
+
+  const partes = valor.split("/");
+  if (partes.length === 3) {
+    return partes[2] + "-" +
+      partes[1].padStart(2, "0") + "-" +
+      partes[0].padStart(2, "0");
+  }
+
+  return valor;
+}
+
+async function cargarCarreras() {
+  try {
+    const respuesta = await fetch(CSV_URL + "&t=" + Date.now());
+
+    if (!respuesta.ok) throw new Error("No se pudo leer Google Sheets");
+
+    const texto = await respuesta.text();
+    const filas = separarCSV(texto);
+
+    const encabezados = filas[0].map(valor =>
+      valor.replace(/^\uFEFF/, "").trim().toLowerCase()
+    );
+
+    const indice = nombre => encabezados.indexOf(nombre.toLowerCase());
+
+    carreras.length = 0;
+
+    filas.slice(1).forEach(fila => {
+      const obtener = nombre => {
+        const posicion = indice(nombre);
+        return posicion >= 0 ? (fila[posicion] || "").trim() : "";
+      };
+
+      if (obtener("Mostrar").toUpperCase() !== "SI") return;
+
+      carreras.push({
+        fecha: normalizarFecha(obtener("Fecha")),
+        nombre: obtener("Nombre"),
+        provincia: obtener("Provincia"),
+        localidad: obtener("Localidad"),
+        tipo: obtener("Tipo"),
+        distancia: obtener("Distancia"),
+        enlace: obtener("Enlace"),
+        observaciones: obtener("Observaciones")
+      });
+    });
+
+    dibujar();
+
+  } catch (error) {
+    console.error(error);
+    alert("No se han podido cargar las carreras de Google Sheets. Comprueba que la hoja esté publicada como CSV.");
+  }
+}
+
     const nombresMeses = [
       "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
@@ -338,7 +434,7 @@
     tipo.addEventListener("change", dibujar);
     busqueda.addEventListener("input", dibujar);
 
-    dibujar();
+  cargarCarreras();
   </script>
 </body>
 </html>
