@@ -466,16 +466,22 @@ const lista = document.getElementById("eventos");
         el.appendChild(titulo);
 
         const datos = [
-          "📅 " + fechaTexto,
-          "📍 " + c.localidad + " (" + c.provincia + ")",
-          "🏁 " + c.tipo
-        ];
+  "📅 " + fechaTexto,
+  "📍 " + c.localidad + " (" + c.provincia + ")"
+];
 
-        datos.forEach(d => {
-          const p = document.createElement("p");
-          p.textContent = d;
-          el.appendChild(p);
-        });
+datos.forEach(d => {
+  const p = document.createElement("p");
+  p.textContent = d;
+  el.appendChild(p);
+});
+
+const etiquetaTipo = document.createElement("span");
+etiquetaTipo.className = c.tipo.toLowerCase() === "trail"
+  ? "tipo-carrera tipo-trail"
+  : "tipo-carrera tipo-asfalto";
+etiquetaTipo.textContent = "🏁 " + c.tipo;
+el.appendChild(etiquetaTipo);
 
         if (c.distancias.length > 0) {
           const p = document.createElement("p");
