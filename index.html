@@ -199,6 +199,15 @@
   background: #fff0dc;
   color: #c46a13;
 }
+    .carrera-asfalto {
+  background: #e0f2e9;
+  color: #176b45;
+}
+
+.carrera-trail {
+  background: #fff0dc;
+  color: #c46a13;
+}
   </style>
 </head>
 <body>
@@ -420,7 +429,10 @@ const carrerasDelDia = filtradas.filter(c => {
           nombresMostrados.add(nombreNormalizado);
 
           const etiqueta = document.createElement("span");
-          etiqueta.className = "carrera";
+etiqueta.className = c.tipo.trim().toLowerCase() === "trail"
+  ? "carrera carrera-trail"
+  : "carrera carrera-asfalto";
+          
           etiqueta.textContent = c.nombre;
           el.appendChild(etiqueta);
         });
