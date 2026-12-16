@@ -352,11 +352,21 @@ async function cargarCarreras() {
         numero.textContent = dia;
         el.appendChild(numero);
 
-        filtradas.filter(c => {
+        
+const carrerasDelDia = filtradas.filter(c => {
           const f = new Date(c.fecha + "T12:00:00");
           return f.getFullYear() === año &&
             f.getMonth() === mes && f.getDate() === dia;
-        }).forEach(c => {
+        });
+
+        const nombresMostrados = new Set();
+
+        carrerasDelDia.forEach(c => {
+          const nombreNormalizado = c.nombre.trim().toLowerCase();
+
+          if (nombresMostrados.has(nombreNormalizado)) return;
+          nombresMostrados.add(nombreNormalizado);
+
           const etiqueta = document.createElement("span");
           etiqueta.className = "carrera";
           etiqueta.textContent = c.nombre;
