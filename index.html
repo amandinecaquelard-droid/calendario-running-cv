@@ -317,140 +317,107 @@ async function cargarCarreras() {
       });
     }
 
-    
-function dibujar() {
-  const año = fecha.getFullYear();
-  const mes = fecha.getMonth();
+    function dibujar() {
+      const año = fecha.getFullYear();
+      const mes = fecha.getMonth();
 
-  document.getElementById("tituloMes").textContent =
-    nombresMeses[mes] + " " + año;
+      document.getElementById("tituloMes").textContent =
+        nombresMeses[mes] + " " + año;
 
-  const calendario = document.getElementById("calendario");
-  calendario.innerHTML = "";
+      const calendario = document.getElementById("calendario");
+      calendario.innerHTML = "";
 
-  ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].forEach(d => {
-    const el = document.createElement("div");
-    el.className = "dia-semana";
-    el.textContent = d;
-    calendario.appendChild(el);
-  });
+      ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].forEach(d => {
+        const el = document.createElement("div");
+        el.className = "dia-semana";
+        el.textContent = d;
+        calendario.appendChild(el);
+      });
 
-  const primerDia = (new Date(año, mes, 1).getDay() + 6) % 7;
-  const diasMes = new Date(año, mes + 1, 0).getDate();
-  const filtradas = carrerasFiltradas();
+      const primerDia = (new Date(año, mes, 1).getDay() + 6) % 7;
+      const diasMes = new Date(año, mes + 1, 0).getDate();
+      const filtradas = carrerasFiltradas();
 
-  for (let i = 0; i < primerDia; i++) {
-    const el = document.createElement("div");
-    el.className = "casilla vacia";
-    calendario.appendChild(el);
-  }
+      for (let i = 0; i < primerDia; i++) {
+        const el = document.createElement("div");
+        el.className = "casilla vacia";
+        calendario.appendChild(el);
+      }
 
-  for (let dia = 1; dia <= diasMes; dia++) {
-    const el = document.createElement("div");
-    el.className = "casilla";
+      for (let dia = 1; dia <= diasMes; dia++) {
+        const el = document.createElement("div");
+        el.className = "casilla";
 
-    const numero = document.createElement("div");
-    numero.className = "numero";
-    numero.textContent = dia;
-    el.appendChild(numero);
+        const numero = document.createElement("div");
+        numero.className = "numero";
+        numero.textContent = dia;
+        el.appendChild(numero);
 
-    filtradas.filter(c => {
-      const f = new Date(c.fecha + "T12:00:00");
-      return f.getFullYear() === año &&
-        f.getMonth() === mes && f.getDate() === dia;
-    }).forEach(c => {
-      const etiqueta = document.createElement("span");
-      etiqueta.className = "carrera";
-      etiqueta.textContent = c.nombre;
-      el.appendChild(etiqueta);
-    });
+        filtradas.filter(c => {
+          const f = new Date(c.fecha + "T12:00:00");
+          return f.getFullYear() === año &&
+            f.getMonth() === mes && f.getDate() === dia;
+        }).forEach(c => {
+          const etiqueta = document.createElement("span");
+          etiqueta.className = "carrera";
+          etiqueta.textContent = c.nombre;
+          el.appendChild(etiqueta);
+        });
 
-    calendario.appendChild(el);
-  }
+        calendario.appendChild(el);
+      }
 
-  const lista = document.getElementById("eventos");
-  lista.innerHTML = "";
+      const lista = document.getElementById("eventos");
+      lista.innerHTML = "";
 
-  const mesCarreras = filtradas
-    .filter(c => {
-      const f = new Date(c.fecha + "T12:00:00");
-      return f.getFullYear() === año && f.getMonth() === mes;
-    })
-    .sort((a, b) => a.fecha.localeCompare(b.fecha));
+      const mesCarreras = filtradas
+        .filter(c => {
+          const f = new Date(c.fecha + "T12:00:00");
+          return f.getFullYear() === año && f.getMonth() === mes;
+        })
+        .sort((a, b) => a.fecha.localeCompare(b.fecha));
 
-  const grupos = {};
+      if (mesCarreras.length === 0) {
+        lista.innerHTML = '<div class="sin-eventos">Todavía no hay carreras añadidas para este mes.</div>';
+        return;
+      }
 
-  mesCarreras.forEach(c => {
-    const clave = [
-      c.fecha,
-      c.nombre.trim().toLowerCase(),
-      c.localidad.trim().toLowerCase()
-    ].join("|");
+      mesCarreras.forEach(c => {
+        const el = document.createElement("article");
+        el.className = "evento";
 
-    if (!grupos[clave]) {
-      grupos[clave] = { ...c, distancias: [] };
-    }
+        const fechaCarrera = new Date(c.fecha + "T12:00:00");
+        const fechaTexto = fechaCarrera.toLocaleDateString("es-ES", {
+          day: "numeric", month: "long", year: "numeric"
+        });
 
-    if (c.distancia && !grupos[clave].distancias.includes(c.distancia)) {
-      grupos[clave].distancias.push(c.distancia);
-    }
+        const titulo = document.createElement("h3");
+        titulo.textContent = c.nombre;
+        el.appendChild(titulo);
 
-    if (!grupos[clave].enlace && c.enlace) {
-      grupos[clave].enlace = c.enlace;
-    }
-  });
+        const datos = [
+          "📅 " + fechaTexto,
+          "📍 " + c.localidad + " (" + c.provincia + ")",
+          "🏁 " + c.tipo
+        ];
 
-  const carrerasAgrupadas = Object.values(grupos);
+        datos.forEach(d => {
+          const p = document.createElement("p");
+          p.textContent = d;
+          el.appendChild(p);
+        });
 
-  if (carrerasAgrupadas.length === 0) {
-    lista.innerHTML = '<div class="sin-eventos">Todavía no hay carreras añadidas para este mes.</div>';
-    return;
-  }
+        if (c.enlace) {
+          const a = document.createElement("a");
+          a.href = c.enlace;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = "Información e inscripciones";
+          el.appendChild(a);
+        }
 
-  carrerasAgrupadas.forEach(c => {
-    const el = document.createElement("article");
-    el.className = "evento";
-
-    const fechaCarrera = new Date(c.fecha + "T12:00:00");
-    const fechaTexto = fechaCarrera.toLocaleDateString("es-ES", {
-      day: "numeric", month: "long", year: "numeric"
-    });
-
-    const titulo = document.createElement("h3");
-    titulo.textContent = c.nombre;
-    el.appendChild(titulo);
-
-    const datos = [
-      "📅 " + fechaTexto,
-      "📍 " + c.localidad + " (" + c.provincia + ")",
-      "🏁 " + c.tipo
-    ];
-
-    datos.forEach(d => {
-      const p = document.createElement("p");
-      p.textContent = d;
-      el.appendChild(p);
-    });
-
-    if (c.distancias.length > 0) {
-      const p = document.createElement("p");
-      p.textContent = "Distancias: " + c.distancias.join(" · ");
-      el.appendChild(p);
-    }
-
-    if (c.enlace) {
-      const a = document.createElement("a");
-      a.href = c.enlace;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = "Información e inscripciones";
-      el.appendChild(a);
-    }
-
-    lista.appendChild(el);
-  });
-}
-);
+        lista.appendChild(el);
+      });
     }
 
     document.getElementById("anterior").addEventListener("click", () => {
