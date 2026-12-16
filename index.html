@@ -113,13 +113,47 @@
     }
 
     .listado { margin-top: 28px; }
-    .evento {
-      background: white;
-      border-radius: 10px;
-      padding: 15px;
-      margin-bottom: 10px;
-      border: 1px solid #e0e7e2;
-    }
+    
+.evento {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  border: 1px solid #dfe8e2;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.evento h3 {
+  color: #176b45;
+  font-size: 19px;
+  margin: 0 0 14px 0;
+  font-weight: 700;
+}
+
+.evento p {
+  color: #4b5563;
+  font-size: 14px;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.evento a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #176b45;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.evento a:hover {
+  background: #105437;
+}
+
 
     .evento h3 { margin: 0 0 8px; color: var(--verde); }
     .evento p { margin: 5px 0; font-size: 14px; }
