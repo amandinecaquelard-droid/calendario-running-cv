@@ -334,6 +334,16 @@
   font-weight: 700;
   cursor: pointer;
 }
+    .dia-actual {
+  background: #e0f2e9;
+  border: 2px solid #176b45;
+  border-radius: 9px;
+}
+
+.dia-actual .numero {
+  color: #176b45;
+  font-weight: 800;
+}
   </style>
 </head>
 <body>
@@ -532,8 +542,18 @@ async function cargarCarreras() {
       }
 
       for (let dia = 1; dia <= diasMes; dia++) {
-        const el = document.createElement("div");
-        el.className = "casilla";
+  const el = document.createElement("div");
+  el.className = "casilla";
+
+  const hoy = new Date();
+
+  if (
+    dia === hoy.getDate() &&
+    mes === hoy.getMonth() &&
+    año === hoy.getFullYear()
+  ) {
+    el.classList.add("dia-actual");
+  }
 
         const numero = document.createElement("div");
         numero.className = "numero";
