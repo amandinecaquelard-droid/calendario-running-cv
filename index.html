@@ -281,6 +281,47 @@
     margin-bottom: 12px;
   }
 }
+    .mes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.mes button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: #176b45;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.mes button:hover {
+  background: #105437;
+}
+
+#tituloMes {
+  font-size: 20px;
+  font-weight: 700;
+  color: #176b45;
+  text-align: center;
+  flex: 1;
+}
+
+@media (max-width: 550px) {
+  .mes button {
+    width: 46px;
+    height: 46px;
+  }
+
+  #tituloMes {
+    font-size: 18px;
+  }
+}
   </style>
 </head>
 <body>
