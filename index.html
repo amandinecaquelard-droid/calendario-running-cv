@@ -575,13 +575,25 @@ const carrerasDelDia = filtradas.filter(c => {
           if (nombresMostrados.has(nombreNormalizado)) return;
           nombresMostrados.add(nombreNormalizado);
 
-          const etiqueta = document.createElement("span");
+         const etiqueta = document.createElement("span");
 etiqueta.className = c.tipo.trim().toLowerCase() === "trail"
   ? "carrera carrera-trail"
   : "carrera carrera-asfalto";
-          
-          etiqueta.textContent = c.nombre;
-          el.appendChild(etiqueta);
+
+etiqueta.textContent = c.nombre;
+etiqueta.style.cursor = "pointer";
+
+etiqueta.addEventListener("click", () => {
+  alert(
+    c.nombre + "\n\n" +
+    "Localidad: " + c.localidad + "\n" +
+    "Provincia: " + c.provincia + "\n" +
+    "Tipo: " + c.tipo + "\n" +
+    "Distancia: " + c.distancia
+  );
+});
+
+el.appendChild(etiqueta);
         });
 
         calendario.appendChild(el);
