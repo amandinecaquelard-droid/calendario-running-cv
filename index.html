@@ -322,6 +322,18 @@
     font-size: 18px;
   }
 }
+    #hoy {
+  width: auto;
+  height: 40px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 9px;
+  background: #e0f2e9;
+  color: #176b45;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
   </style>
 </head>
 <body>
@@ -354,10 +366,11 @@
     </div>
 
     <div class="mes">
-      <button id="anterior" aria-label="Mes anterior">‹</button>
-      <span id="tituloMes"></span>
-      <button id="siguiente" aria-label="Mes siguiente">›</button>
-    </div>
+  <button id="anterior" aria-label="Mes anterior">‹</button>
+  <span id="tituloMes"></span>
+  <button id="hoy">Hoy</button>
+  <button id="siguiente" aria-label="Mes siguiente">›</button>
+</div>
 
     <div class="calendario" id="calendario"></div>
 
@@ -656,7 +669,11 @@ el.appendChild(etiquetaTipo);
       fecha.setMonth(fecha.getMonth() + 1);
       dibujar();
     });
-
+    
+document.getElementById("hoy").addEventListener("click", () => {
+  fecha = new Date();
+  dibujar();
+});
     provincia.addEventListener("change", dibujar);
     tipo.addEventListener("change", dibujar);
     busqueda.addEventListener("input", dibujar);
