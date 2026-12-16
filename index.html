@@ -366,7 +366,8 @@ async function cargarCarreras() {
         calendario.appendChild(el);
       }
 
-      const lista = document.getElementById("eventos");
+      
+const lista = document.getElementById("eventos");
       lista.innerHTML = "";
 
       const mesCarreras = filtradas
@@ -376,12 +377,38 @@ async function cargarCarreras() {
         })
         .sort((a, b) => a.fecha.localeCompare(b.fecha));
 
-      if (mesCarreras.length === 0) {
+      const grupos = {};
+
+      mesCarreras.forEach(c => {
+        const clave = [
+          c.fecha,
+          c.nombre.trim().toLowerCase(),
+          c.localidad.trim().toLowerCase(),
+          c.provincia.trim().toLowerCase(),
+          c.tipo.trim().toLowerCase()
+        ].join("|");
+
+        if (!grupos[clave]) {
+          grupos[clave] = { ...c, distancias: [] };
+        }
+
+        if (c.distancia && !grupos[clave].distancias.includes(c.distancia)) {
+          grupos[clave].distancias.push(c.distancia);
+        }
+
+        if (!grupos[clave].enlace && c.enlace) {
+          grupos[clave].enlace = c.enlace;
+        }
+      });
+
+      const carrerasAgrupadas = Object.values(grupos);
+
+      if (carrerasAgrupadas.length === 0) {
         lista.innerHTML = '<div class="sin-eventos">Todavía no hay carreras añadidas para este mes.</div>';
         return;
       }
 
-      mesCarreras.forEach(c => {
+      carrerasAgrupadas.forEach(c => {
         const el = document.createElement("article");
         el.className = "evento";
 
@@ -406,6 +433,12 @@ async function cargarCarreras() {
           el.appendChild(p);
         });
 
+        if (c.distancias.length > 0) {
+          const p = document.createElement("p");
+          p.textContent = "Distancias: " + c.distancias.join(" · ");
+          el.appendChild(p);
+        }
+
         if (c.enlace) {
           const a = document.createElement("a");
           a.href = c.enlace;
@@ -417,6 +450,7 @@ async function cargarCarreras() {
 
         lista.appendChild(el);
       });
+      
     }
 
     document.getElementById("anterior").addEventListener("click", () => {
