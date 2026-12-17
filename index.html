@@ -344,6 +344,56 @@
   color: #176b45;
   font-weight: 800;
 }
+    .ventana-carrera {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.contenido-ventana {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 25px;
+  border-radius: 16px;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+.contenido-ventana h2 {
+  color: #176b45;
+  margin-top: 10px;
+  padding-right: 20px;
+}
+
+.cerrar-ventana {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  border: none;
+  background: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+#detalleEnlace {
+  display: inline-block;
+  background: #176b45;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 9px;
+  text-decoration: none;
+  margin-top: 12px;
+}
+
+#detalleEnlace:hover {
+  background: #105437;
+}
   </style>
 </head>
 <body>
@@ -584,13 +634,43 @@ etiqueta.textContent = c.nombre;
 etiqueta.style.cursor = "pointer";
 
 etiqueta.addEventListener("click", () => {
-  alert(
-    c.nombre + "\n\n" +
-    "Localidad: " + c.localidad + "\n" +
-    "Provincia: " + c.provincia + "\n" +
-    "Tipo: " + c.tipo + "\n" +
-    "Distancia: " + c.distancia
-  );
+  document.getElementById("detalleNombre").textContent = c.nombre;
+
+  const tipoDetalle = document.getElementById("detalleTipo");
+  tipoDetalle.className = "tipo-carrera " +
+    (c.tipo.trim().toLowerCase() === "trail"
+      ? "tipo-trail"
+      : "tipo-asfalto");
+  tipoDetalle.textContent = c.tipo;
+
+  const fechaDetalle = new Date(c.fecha + "T12:00:00");
+  document.getElementById("detalleFecha").textContent =
+    "📅 " + fechaDetalle.toLocaleDateString("es-ES");
+
+  document.getElementById("detalleLocalidad").textContent =
+    "📍 " + c.localidad + " (" + c.provincia + ")";
+
+  const distancias = filtradas
+    .filter(x =>
+      x.fecha === c.fecha &&
+      x.nombre.trim().toLowerCase() === c.nombre.trim().toLowerCase()
+    )
+    .map(x => x.distancia)
+    .filter((d, i, arr) => d && arr.indexOf(d) === i);
+
+  document.getElementById("detalleDistancia").textContent =
+    "🏁 Distancias: " + (distancias.join(" · ") || "No especificadas");
+
+  const enlace = document.getElementById("detalleEnlace");
+
+  if (c.enlace) {
+    enlace.href = c.enlace;
+    enlace.style.display = "inline-block";
+  } else {
+    enlace.style.display = "none";
+  }
+
+  document.getElementById("ventanaCarrera").style.display = "flex";
 });
 
 el.appendChild(etiqueta);
@@ -709,8 +789,29 @@ document.getElementById("hoy").addEventListener("click", () => {
     provincia.addEventListener("change", dibujar);
     tipo.addEventListener("change", dibujar);
     busqueda.addEventListener("input", dibujar);
+document.getElementById("cerrarVentana").addEventListener("click", () => {
+  document.getElementById("ventanaCarrera").style.display = "none";
+});
 
+document.getElementById("ventanaCarrera").addEventListener("click", (e) => {
+  if (e.target.id === "ventanaCarrera") {
+    e.target.style.display = "none";
+  }
+});
   cargarCarreras();
   </script>
+  <div id="ventanaCarrera" class="ventana-carrera">
+  <div class="contenido-ventana">
+    <button id="cerrarVentana" class="cerrar-ventana">×</button>
+    <h2 id="detalleNombre"></h2>
+    <div id="detalleTipo"></div>
+    <p id="detalleFecha"></p>
+    <p id="detalleLocalidad"></p>
+    <p id="detalleDistancia"></p>
+    <a id="detalleEnlace" href="#" target="_blank" rel="noopener noreferrer">
+      Información e inscripciones
+    </a>
+  </div>
+</div>
 </body>
 </html>
