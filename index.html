@@ -702,12 +702,14 @@ el.appendChild(etiqueta);
 const lista = document.getElementById("eventos");
       lista.innerHTML = "";
 
-      const mesCarreras = filtradas
-        .filter(c => {
-          const f = new Date(c.fecha + "T12:00:00");
-          return f.getFullYear() === año && f.getMonth() === mes;
-        })
-        .sort((a, b) => a.fecha.localeCompare(b.fecha));
+     const mesCarreras = filtradas
+  .filter(c => {
+    if (busqueda.value.trim()) return true;
+
+    const f = new Date(c.fecha + "T12:00:00");
+    return f.getFullYear() === año && f.getMonth() === mes;
+  })
+  .sort((a, b) => a.fecha.localeCompare(b.fecha));
 
       const grupos = {};
 
