@@ -712,8 +712,14 @@ etiqueta.addEventListener("click", () => {
   document.getElementById("detalleFecha").textContent =
     "📅 " + fechaDetalle.toLocaleDateString("es-ES");
 
-  document.getElementById("detalleLocalidad").textContent =
-    "📍 " + c.localidad + " (" + c.provincia + ")";
+  const detalleLocalidad = document.getElementById("detalleLocalidad");
+detalleLocalidad.innerHTML = "📍 ";
+detalleLocalidad.appendChild(
+  crearEnlaceLocalidad(c.localidad, c.provincia)
+);
+detalleLocalidad.appendChild(
+  document.createTextNode(" (" + c.provincia + ")")
+);
 
   const distancias = filtradas
     .filter(x =>
