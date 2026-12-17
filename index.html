@@ -807,7 +807,26 @@ document.getElementById("hoy").addEventListener("click", () => {
 });
     provincia.addEventListener("change", dibujar);
     tipo.addEventListener("change", dibujar);
-    busqueda.addEventListener("input", dibujar);
+    
+    busqueda.addEventListener("input", () => {
+  const texto = busqueda.value.trim();
+
+  if (texto) {
+    const resultados = carrerasFiltradas();
+
+    if (resultados.length > 0) {
+      const fechaCarrera = new Date(resultados[0].fecha + "T12:00:00");
+      fecha = new Date(
+        fechaCarrera.getFullYear(),
+        fechaCarrera.getMonth(),
+        1
+      );
+    }
+  }
+
+  dibujar();
+});
+    
 document.getElementById("cerrarVentana").addEventListener("click", () => {
   document.getElementById("ventanaCarrera").style.display = "none";
 });
