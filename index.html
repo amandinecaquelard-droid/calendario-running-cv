@@ -728,7 +728,14 @@ const lista = document.getElementById("eventos");
 
      const mesCarreras = filtradas
   .filter(c => {
-    if (busqueda.value.trim() || localidad.value || provincia.value || tipo.value) return true;
+    if (
+      busqueda.value.trim() ||
+      localidad.value ||
+      provincia.value ||
+      tipo.value
+    ) {
+      return true;
+    }
 
     const f = new Date(c.fecha + "T12:00:00");
     return f.getFullYear() === año && f.getMonth() === mes;
