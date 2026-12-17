@@ -441,7 +441,19 @@
   </main>
 
   <footer>Calendario Running CV · Comunitat Valenciana</footer>
-
+<div id="ventanaCarrera" class="ventana-carrera">
+  <div class="contenido-ventana">
+    <button id="cerrarVentana" class="cerrar-ventana">×</button>
+    <h2 id="detalleNombre"></h2>
+    <div id="detalleTipo"></div>
+    <p id="detalleFecha"></p>
+    <p id="detalleLocalidad"></p>
+    <p id="detalleDistancia"></p>
+    <a id="detalleEnlace" href="#" target="_blank" rel="noopener noreferrer">
+      Información e inscripciones
+    </a>
+  </div>
+</div>
   <script>
     // Aquí añadiremos las carreras del calendario.
     const carreras = [];
@@ -800,18 +812,6 @@ document.getElementById("ventanaCarrera").addEventListener("click", (e) => {
 });
   cargarCarreras();
   </script>
-  <div id="ventanaCarrera" class="ventana-carrera">
-  <div class="contenido-ventana">
-    <button id="cerrarVentana" class="cerrar-ventana">×</button>
-    <h2 id="detalleNombre"></h2>
-    <div id="detalleTipo"></div>
-    <p id="detalleFecha"></p>
-    <p id="detalleLocalidad"></p>
-    <p id="detalleDistancia"></p>
-    <a id="detalleEnlace" href="#" target="_blank" rel="noopener noreferrer">
-      Información e inscripciones
-    </a>
-  </div>
-</div>
+  
 </body>
 </html>
