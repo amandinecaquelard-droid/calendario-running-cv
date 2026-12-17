@@ -596,7 +596,7 @@ async function cargarCarreras() {
 
       return carreras.filter(c => {
         return (!provincia.value || c.provincia === provincia.value) &&
-  (!localidad.value || c.localidad === localidad.value) &&
+ (!localidad.value || c.localidad.trim().toLowerCase() === localidad.value.trim().toLowerCase()) &&
   (!tipo.value || c.tipo === tipo.value) &&
          (!texto || (c.nombre + " " + c.localidad + " " + c.distancia).toLowerCase().includes(texto));
       });
