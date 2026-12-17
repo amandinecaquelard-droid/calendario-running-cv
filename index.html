@@ -144,7 +144,7 @@
   line-height: 1.5;
 }
 
-.evento a {
+.evento a:not(.localidad-mapa) {
   display: inline-block;
   margin-top: 12px;
   padding: 10px 16px;
@@ -154,6 +154,18 @@
   border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
+}
+
+.evento a.localidad-mapa {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  border-radius: 0;
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 .evento a:hover {
@@ -536,6 +548,7 @@ function normalizarFecha(valor) {
   enlace.target = "_blank";
   enlace.rel = "noopener noreferrer";
   enlace.textContent = localidad;
+      enlace.className = "localidad-mapa";
 
   return enlace;
 }
