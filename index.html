@@ -586,33 +586,30 @@ header p {
   }
 }
 
-/* NUEVO DISEÑO DE TARJETAS */
+
+/* DISEÑO DE TARJETAS */
 
 .evento {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  align-items: center;
   background: #ffffff;
-  border: 1px solid #e1eae4;
+  border: 1px solid #e5e9e5;
   border-radius: 16px;
   padding: 20px;
   margin-bottom: 16px;
-  box-shadow: 0 4px 14px rgba(23, 63, 53, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 3px 12px rgba(40, 55, 45, 0.06);
 }
 
-.evento:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 20px rgba(23, 63, 53, 0.11);
+.evento-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 18px;
 }
 
 .evento-fecha {
-  flex: 0 0 68px;
-  width: 68px;
-  height: 76px;
-  background: #e0f2e9;
-  color: #176b45;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 82px;
+  background: #edf1ed;
+  color: #354d42;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -620,48 +617,58 @@ header p {
   justify-content: center;
 }
 
-.evento-fecha strong {
-  font-size: 28px;
+.evento-dia {
+  font-size: 30px;
+  font-weight: 800;
   line-height: 1;
 }
 
-.evento-fecha span {
-  font-size: 12px;
+.evento-mes {
+  font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
-  margin-top: 5px;
+  margin-top: 6px;
+  color: #64736a;
 }
 
-.evento-contenido {
+.evento-titulo {
   flex: 1;
-  min-width: 180px;
+  min-width: 0;
 }
 
-.evento h3 {
-  color: #173f35;
+.evento-titulo h3 {
+  color: #354d42;
   font-size: 19px;
   margin: 0 0 7px;
   font-weight: 700;
 }
 
-.evento p {
-  color: #64736a;
+.evento-titulo p {
+  color: #778078;
   font-size: 14px;
-  margin: 5px 0;
-  line-height: 1.4;
+  margin: 0;
+}
+
+.evento-detalles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0 8px 94px;
 }
 
 .evento-distancias {
-  color: #26352f !important;
+  color: #46534b !important;
+  font-size: 14px;
   font-weight: 600;
-  margin-top: 12px !important;
+  margin: 0 !important;
 }
 
-.evento a.evento-boton {
+.evento a:not(.localidad-mapa) {
   display: inline-block;
-  margin-top: 12px;
+  margin: 8px 0 0 94px;
   padding: 10px 16px;
-  background: #173f35;
+  background: #526b5c;
   color: white;
   text-decoration: none;
   border-radius: 9px;
@@ -669,49 +676,47 @@ header p {
   font-weight: 600;
 }
 
-.evento a.evento-boton:hover {
-  background: #24634f;
+.evento a:not(.localidad-mapa):hover {
+  background: #354d42;
 }
 
 @media (max-width: 550px) {
   .evento {
     padding: 15px;
+  }
+
+  .evento-cabecera {
     gap: 12px;
   }
 
   .evento-fecha {
-    flex-basis: 60px;
-    width: 60px;
-    height: 70px;
+    flex-basis: 68px;
+    width: 68px;
+    height: 78px;
   }
 
-  .evento-fecha strong {
-    font-size: 25px;
+  .evento-dia {
+    font-size: 27px;
   }
 
-  .evento h3 {
+  .evento-titulo h3 {
     font-size: 16px;
   }
 
-  .evento a.evento-boton {
-    width: 100%;
-    text-align: center;
+  .evento-titulo p {
+    font-size: 13px;
+  }
+
+  .evento-detalles {
+    margin-left: 80px;
+    gap: 8px;
+  }
+
+  .evento a:not(.localidad-mapa) {
+    margin-left: 80px;
   }
 }
 
-/* Ajuste del tamaño de las tarjetas */
-.evento {
-  display: block;
-  padding: 20px;
-}
-
-.evento-fecha {
-  width: auto;
-  height: auto;
-  flex: none;
-  display: inline-flex;
-  padding: 10px 16px;
-}
 
   </style>
  
