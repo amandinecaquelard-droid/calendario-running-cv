@@ -808,16 +808,22 @@ const lista = document.getElementById("eventos");
         titulo.textContent = c.nombre;
         el.appendChild(titulo);
 
-        const datos = [
-  "📅 " + fechaTexto,
-  "📍 " + c.localidad + " (" + c.provincia + ")"
-];
+       const pFecha = document.createElement("p");
+pFecha.textContent = "📅 " + fechaTexto;
+el.appendChild(pFecha);
 
-datos.forEach(d => {
-  const p = document.createElement("p");
-  p.textContent = d;
-  el.appendChild(p);
-});
+const pLocalidad = document.createElement("p");
+pLocalidad.appendChild(document.createTextNode("📍 "));
+
+pLocalidad.appendChild(
+  crearEnlaceLocalidad(c.localidad, c.provincia)
+);
+
+pLocalidad.appendChild(
+  document.createTextNode(" (" + c.provincia + ")")
+);
+
+el.appendChild(pLocalidad);
 
 const etiquetaTipo = document.createElement("span");
 etiquetaTipo.className = c.tipo.toLowerCase() === "trail"
