@@ -523,6 +523,22 @@ function normalizarFecha(valor) {
 
   return valor;
 }
+    function crearEnlaceLocalidad(localidad, provincia) {
+  const enlace = document.createElement("a");
+
+  const ubicacion = provincia && provincia !== "Resto de España"
+    ? `${localidad}, ${provincia}, España`
+    : `${localidad}, España`;
+
+  enlace.href = "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(ubicacion);
+
+  enlace.target = "_blank";
+  enlace.rel = "noopener noreferrer";
+  enlace.textContent = localidad;
+
+  return enlace;
+}
 function actualizarLocalidades() {
   const localidades = [...new Set(
     carreras.map(c => c.localidad.trim()).filter(Boolean)
