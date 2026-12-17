@@ -524,6 +524,11 @@ function actualizarLocalidades() {
 
   localidad.innerHTML = '<option value="">Todas las localidades</option>';
 
+  console.log(carreras.map(c => ({
+  carrera: c.nombre,
+  localidad: c.localidad
+})));
+
   localidades.forEach(pueblo => {
     const opcion = document.createElement("option");
     opcion.value = pueblo;
