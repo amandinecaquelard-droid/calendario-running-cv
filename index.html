@@ -586,6 +586,119 @@ header p {
   }
 }
 
+/* NUEVO DISEÑO DE TARJETAS */
+
+.evento {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e1eae4;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(23, 63, 53, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.evento:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(23, 63, 53, 0.11);
+}
+
+.evento-fecha {
+  flex: 0 0 68px;
+  width: 68px;
+  height: 76px;
+  background: #e0f2e9;
+  color: #176b45;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.evento-fecha strong {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.evento-fecha span {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+.evento-contenido {
+  flex: 1;
+  min-width: 180px;
+}
+
+.evento h3 {
+  color: #173f35;
+  font-size: 19px;
+  margin: 0 0 7px;
+  font-weight: 700;
+}
+
+.evento p {
+  color: #64736a;
+  font-size: 14px;
+  margin: 5px 0;
+  line-height: 1.4;
+}
+
+.evento-distancias {
+  color: #26352f !important;
+  font-weight: 600;
+  margin-top: 12px !important;
+}
+
+.evento a.evento-boton {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #173f35;
+  color: white;
+  text-decoration: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.evento a.evento-boton:hover {
+  background: #24634f;
+}
+
+@media (max-width: 550px) {
+  .evento {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .evento-fecha {
+    flex-basis: 60px;
+    width: 60px;
+    height: 70px;
+  }
+
+  .evento-fecha strong {
+    font-size: 25px;
+  }
+
+  .evento h3 {
+    font-size: 16px;
+  }
+
+  .evento a.evento-boton {
+    width: 100%;
+    text-align: center;
+  }
+}
+
   </style>
  
 </head>
