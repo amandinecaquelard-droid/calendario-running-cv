@@ -463,6 +463,129 @@ header p {
     .evento a:not(.localidad-mapa) {
   margin-top: 5px;
 }
+    
+/* Nuevo diseño de las tarjetas de carreras */
+
+.evento {
+  background: #ffffff;
+  border: 1px solid #e1e9e3;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(23, 63, 53, 0.07);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.evento:hover {
+  box-shadow: 0 7px 20px rgba(23, 63, 53, 0.12);
+  transform: translateY(-2px);
+}
+
+.evento-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 16px;
+}
+
+.evento-fecha {
+  flex: 0 0 65px;
+  min-height: 68px;
+  background: #e0f2e9;
+  color: #176b45;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.evento-dia {
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.evento-mes {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.evento-titulo {
+  flex: 1;
+  min-width: 0;
+}
+
+.evento h3 {
+  color: #173f35;
+  font-size: 19px;
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.evento p {
+  color: #59665f;
+  font-size: 14px;
+  margin: 5px 0;
+  line-height: 1.4;
+}
+
+.evento-detalles {
+  border-top: 1px solid #edf1ed;
+  padding-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.evento-distancias {
+  margin: 0 !important;
+  color: #35483d !important;
+  font-weight: 600;
+}
+
+.evento a:not(.localidad-mapa) {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 11px 17px;
+  background: #173f35;
+  color: white;
+  text-decoration: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.evento a:not(.localidad-mapa):hover {
+  background: #105437;
+}
+
+@media (max-width: 550px) {
+  .evento {
+    padding: 15px;
+  }
+
+  .evento-cabecera {
+    gap: 12px;
+  }
+
+  .evento-fecha {
+    flex-basis: 58px;
+    min-height: 62px;
+  }
+
+  .evento-dia {
+    font-size: 24px;
+  }
+
+  .evento h3 {
+    font-size: 17px;
+  }
+}
+
   </style>
  
 </head>
@@ -859,60 +982,89 @@ const lista = document.getElementById("eventos");
         return;
       }
 
-      carrerasAgrupadas.forEach(c => {
-        const el = document.createElement("article");
-        el.className = "evento";
+      
+carrerasAgrupadas.forEach(c => {
+  const el = document.createElement("article");
+  el.className = "evento";
 
-        const fechaCarrera = new Date(c.fecha + "T12:00:00");
-        const fechaTexto = fechaCarrera.toLocaleDateString("es-ES", {
-          day: "numeric", month: "long", year: "numeric"
-        });
+  const fechaCarrera = new Date(c.fecha + "T12:00:00");
 
-        const titulo = document.createElement("h3");
-        titulo.textContent = c.nombre;
-        el.appendChild(titulo);
+  // Cabecera de la tarjeta
+  const cabecera = document.createElement("div");
+  cabecera.className = "evento-cabecera";
 
-       const pFecha = document.createElement("p");
-pFecha.textContent = "📅 " + fechaTexto;
-el.appendChild(pFecha);
+  // Bloque de fecha
+  const bloqueFecha = document.createElement("div");
+  bloqueFecha.className = "evento-fecha";
 
-const pLocalidad = document.createElement("p");
-pLocalidad.appendChild(document.createTextNode("📍 "));
+  const dia = document.createElement("span");
+  dia.className = "evento-dia";
+  dia.textContent = fechaCarrera.getDate();
 
-pLocalidad.appendChild(
-  crearEnlaceLocalidad(c.localidad, c.provincia)
-);
+  const mes = document.createElement("span");
+  mes.className = "evento-mes";
+  mes.textContent = fechaCarrera.toLocaleDateString("es-ES", {
+    month: "short"
+  }).replace(".", "");
 
-pLocalidad.appendChild(
-  document.createTextNode(" (" + c.provincia + ")")
-);
+  bloqueFecha.appendChild(dia);
+  bloqueFecha.appendChild(mes);
 
-el.appendChild(pLocalidad);
+  // Nombre y localidad
+  const tituloZona = document.createElement("div");
+  tituloZona.className = "evento-titulo";
 
-const etiquetaTipo = document.createElement("span");
-etiquetaTipo.className = c.tipo.toLowerCase() === "trail"
-  ? "tipo-carrera tipo-trail"
-  : "tipo-carrera tipo-asfalto";
-etiquetaTipo.textContent = "🏁 " + c.tipo;
-el.appendChild(etiquetaTipo);
+  const titulo = document.createElement("h3");
+  titulo.textContent = c.nombre;
+  tituloZona.appendChild(titulo);
 
-        if (c.distancias.length > 0) {
-          const p = document.createElement("p");
-          p.textContent = "Distancias: " + c.distancias.join(" · ");
-          el.appendChild(p);
-        }
+  const pLocalidad = document.createElement("p");
+  pLocalidad.appendChild(
+    crearEnlaceLocalidad(c.localidad, c.provincia)
+  );
+  pLocalidad.appendChild(
+    document.createTextNode(" · " + c.provincia)
+  );
+  tituloZona.appendChild(pLocalidad);
 
-        if (c.enlace) {
-          const a = document.createElement("a");
-          a.href = c.enlace;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.textContent = "Información e inscripciones";
-          el.appendChild(a);
-        }
+  cabecera.appendChild(bloqueFecha);
+  cabecera.appendChild(tituloZona);
+  el.appendChild(cabecera);
 
-        lista.appendChild(el);
-      });
+  // Tipo de carrera y distancias
+  const detalles = document.createElement("div");
+  detalles.className = "evento-detalles";
+
+  const etiquetaTipo = document.createElement("span");
+  etiquetaTipo.className = c.tipo.trim().toLowerCase() === "trail"
+    ? "tipo-carrera tipo-trail"
+    : "tipo-carrera tipo-asfalto";
+  etiquetaTipo.textContent = c.tipo;
+  detalles.appendChild(etiquetaTipo);
+
+  if (c.distancias.length > 0) {
+    const pDistancias = document.createElement("p");
+    pDistancias.className = "evento-distancias";
+    pDistancias.textContent =
+      "Distancias: " + c.distancias.join(" · ");
+    detalles.appendChild(pDistancias);
+  }
+
+  el.appendChild(detalles);
+
+  // Botón de información e inscripciones
+  if (c.enlace) {
+    const a = document.createElement("a");
+    a.href = c.enlace;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = "Información e inscripciones →";
+    el.appendChild(a);
+  }
+
+  lista.appendChild(el);
+});
+
       
     }
 
