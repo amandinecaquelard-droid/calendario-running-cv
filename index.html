@@ -517,7 +517,21 @@ function normalizarFecha(valor) {
 
   return valor;
 }
+function actualizarLocalidades() {
+  const localidades = [...new Set(
+    carreras.map(c => c.localidad.trim()).filter(Boolean)
+  )].sort((a, b) => a.localeCompare(b, "es"));
 
+  localidad.innerHTML = '<option value="">Todas las localidades</option>';
+
+  localidades.forEach(pueblo => {
+    const opcion = document.createElement("option");
+    opcion.value = pueblo;
+    opcion.textContent = pueblo;
+    localidad.appendChild(opcion);
+  });
+}
+    
 async function cargarCarreras() {
   try {
     const respuesta = await fetch(CSV_URL + "&t=" + Date.now());
