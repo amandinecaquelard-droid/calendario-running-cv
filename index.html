@@ -1545,6 +1545,23 @@ document.getElementById("hoy").addEventListener("click", () => {
     localidad.addEventListener("change", dibujar);
     document.getElementById("buscarFiltros").addEventListener("click", dibujar);
 
+    document.getElementById("limpiarFiltros").addEventListener("click", () => {
+
+  provincia.value = "";
+  localidad.value = "";
+  tipo.value = "";
+  busqueda.value = "";
+
+  filtroDistanciaActivo = "";
+
+  document.querySelectorAll(".etiqueta-distancia").forEach(etiqueta => {
+    etiqueta.classList.remove("activa");
+  });
+
+  dibujar();
+
+});
+
 // ACTIVAR Y DESACTIVAR ETIQUETAS DE DISTANCIAS
 
 document.querySelectorAll(".etiqueta-distancia").forEach(boton => {
