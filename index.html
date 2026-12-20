@@ -769,6 +769,129 @@ header p {
   justify-content: flex-start;
   text-align: left;
 }
+    /* DISEÑO NUEVO DE LOS FILTROS */
+
+.filtros-panel {
+  background: #e7f0eb;
+  border: 1px solid #cbdad0;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.filtros-titulo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #176b45;
+  font-size: 19px;
+  margin: 0 0 14px;
+}
+
+.filtros-titulo svg {
+  width: 25px;
+  height: 25px;
+  fill: #176b45;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 16px;
+  margin: 0;
+}
+
+.filtro-campo {
+  position: relative;
+  min-width: 0;
+}
+
+.filtro-campo svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: #176b45;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.filtro-campo select,
+.filtro-campo input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 9px 12px 9px 42px;
+  margin: 0;
+  border: 1px solid #b9c9bf;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #26352f;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.filtro-campo select:focus,
+.filtro-campo input:focus {
+  outline: none;
+  border-color: #176b45;
+  box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.12);
+}
+
+.boton-buscar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 42px;
+  margin-top: 12px;
+  padding: 10px;
+  background: #176b45;
+  color: white;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.boton-buscar svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: white;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.boton-buscar:hover {
+  background: #105437;
+}
+
+@media (max-width: 550px) {
+  .filtros-panel {
+    padding: 14px;
+  }
+
+  .filtros {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .filtro-campo select,
+  .filtro-campo input {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .boton-buscar {
+    height: 44px;
+  }
+}
   </style>
  
 </head>
