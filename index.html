@@ -899,6 +899,13 @@ padding: 9px 12px 9px 50px;
   padding-left: 60px !important;
   text-indent: 0;
 }
+
+    .etiqueta-distancia.activa {
+  outline: 3px solid #176b45;
+  outline-offset: 2px;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
   </style>
  
 </head>
@@ -1516,6 +1523,33 @@ document.getElementById("hoy").addEventListener("click", () => {
     tipo.addEventListener("change", dibujar);
     localidad.addEventListener("change", dibujar);
     document.getElementById("buscarFiltros").addEventListener("click", dibujar);
+
+// ACTIVAR Y DESACTIVAR ETIQUETAS DE DISTANCIAS
+
+document.querySelectorAll(".etiqueta-distancia").forEach(boton => {
+
+  boton.addEventListener("click", () => {
+
+    const filtro = boton.dataset.filtro;
+
+    if (filtroDistanciaActivo === filtro) {
+      filtroDistanciaActivo = "";
+    } else {
+      filtroDistanciaActivo = filtro;
+    }
+
+    document.querySelectorAll(".etiqueta-distancia").forEach(etiqueta => {
+      etiqueta.classList.remove("activa");
+    });
+
+    if (filtroDistanciaActivo) {
+      boton.classList.add("activa");
+    }
+
+    dibujar();
+  });
+
+});
     
     busqueda.addEventListener("input", () => {
   const texto = busqueda.value.trim();
