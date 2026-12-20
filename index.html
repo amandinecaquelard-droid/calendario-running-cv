@@ -1321,7 +1321,9 @@ async function cargarCarreras() {
 
     if (filtroDistanciaActivo === "5K") coincideDistancia = es5K;
     if (filtroDistanciaActivo === "10K") coincideDistancia = es10K;
-    if (filtroDistanciaActivo === "medio") coincideDistancia = esMedio;
+   if (filtroDistanciaActivo === "medio") {
+  coincideDistancia = esMedio && c.tipo.trim().toLowerCase() === "asfalto";
+}
     if (filtroDistanciaActivo === "maraton") coincideDistancia = esMaraton;
     if (filtroDistanciaActivo === "trail") coincideDistancia = esTrail;
 
