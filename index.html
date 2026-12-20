@@ -1188,6 +1188,8 @@ async function cargarCarreras() {
     const tipo = document.getElementById("tipo");
     const busqueda = document.getElementById("busqueda");
 
+    let filtroDistanciaActivo = "";
+    
     function carrerasFiltradas() {
       const texto = busqueda.value.toLowerCase();
 
