@@ -1440,6 +1440,7 @@ document.getElementById("hoy").addEventListener("click", () => {
     provincia.addEventListener("change", dibujar);
     tipo.addEventListener("change", dibujar);
     localidad.addEventListener("change", dibujar);
+    document.getElementById("buscarFiltros").addEventListener("click", dibujar);
     
     busqueda.addEventListener("input", () => {
   const texto = busqueda.value.trim();
