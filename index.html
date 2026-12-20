@@ -1218,7 +1218,17 @@ const carrerasDelDia = filtradas.filter(c => {
           return f.getFullYear() === año &&
             f.getMonth() === mes && f.getDate() === dia;
         });
+el.addEventListener("click", (evento) => {
+  if (evento.target !== el && evento.target !== numero) return;
 
+  diaSeleccionado = `${año}-${String(mes + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
+
+  dibujar();
+
+  document.getElementById("eventos").scrollIntoView({
+    behavior: "smooth"
+  });
+});
         const nombresMostrados = new Set();
 
         carrerasDelDia.forEach(c => {
@@ -1292,6 +1302,9 @@ const lista = document.getElementById("eventos");
       lista.innerHTML = "";
 
      const mesCarreras = filtradas
+           if (diaSeleccionado) {
+      return c.fecha === diaSeleccionado;
+    }
   .filter(c => {
     if (
       busqueda.value.trim() ||
