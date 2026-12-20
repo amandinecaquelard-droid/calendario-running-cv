@@ -1030,6 +1030,31 @@ padding: 9px 12px 9px 50px;
   left: 10px;
   font-size: 14px;
 }
+    /* NUEVOS BOTONES CIRCULARES PARA CAMBIAR DE MES */
+
+.mes button:not(#hoy) {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #173f35, #39865b);
+  color: white;
+  font-size: 30px;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(23, 63, 53, 0.20);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.mes button:not(#hoy):hover {
+  background: linear-gradient(135deg, #173f35, #39865b);
+  transform: scale(1.1);
+  box-shadow: 0 6px 14px rgba(23, 63, 53, 0.30);
+}
   </style>
  
 </head>
