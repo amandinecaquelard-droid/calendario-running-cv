@@ -1191,15 +1191,37 @@ async function cargarCarreras() {
     let filtroDistanciaActivo = "";
     
     function carrerasFiltradas() {
-      const texto = busqueda.value.toLowerCase();
+  const texto = busqueda.value.toLowerCase();
 
-      return carreras.filter(c => {
-        return (!provincia.value || c.provincia === provincia.value) &&
- (!localidad.value || c.localidad.trim().toLowerCase() === localidad.value.trim().toLowerCase()) &&
-  (!tipo.value || c.tipo === tipo.value) &&
-         (!texto || (c.nombre + " " + c.localidad + " " + c.distancia).toLowerCase().includes(texto));
-      });
+  return carreras.filter(c => {
+    const distanciaTexto = String(c.distancia).toLowerCase().replace(",", ".");
+    const numero = parseFloat(distanciaTexto.match(/\d+(?:\.\d+)?/)?.[0] || 0);
+
+    const esTrail = c.tipo.toLowerCase() === "trail";
+    const es5K = Math.abs(numero - 5) < 0.01;
+    const es10K = Math.abs(numero - 10) < 0.01;
+    const esMedio = Math.abs(numero - 21.1) < 0.2;
+    const esMaraton = Math.abs(numero - 42.195) < 0.3;
+
+    let coincideDistancia = true;
+
+    if (filtroDistanciaActivo === "5K") coincideDistancia = es5K;
+    if (filtroDistanciaActivo === "10K") coincideDistancia = es10K;
+    if (filtroDistanciaActivo === "medio") coincideDistancia = esMedio;
+    if (filtroDistanciaActivo === "maraton") coincideDistancia = esMaraton;
+    if (filtroDistanciaActivo === "trail") coincideDistancia = esTrail;
+
+    if (filtroDistanciaActivo === "otras") {
+      coincideDistancia = !esTrail && !es5K && !es10K && !esMedio && !esMaraton;
     }
+
+    return (!provincia.value || c.provincia === provincia.value) &&
+      (!localidad.value || c.localidad.trim().toLowerCase() === localidad.value.trim().toLowerCase()) &&
+      (!tipo.value || c.tipo === tipo.value) &&
+      (!texto || (c.nombre + " " + c.localidad + " " + c.distancia).toLowerCase().includes(texto)) &&
+      coincideDistancia;
+  });
+}
 
     function dibujar() {
       const año = fecha.getFullYear();
