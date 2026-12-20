@@ -975,7 +975,40 @@ padding: 9px 12px 9px 50px;
   margin-top: 5px !important;
   font-size: 13px !important;
 }
-    
+    /* EMOJIS DE LOS FILTROS */
+
+.filtro-emoji {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  z-index: 1;
+  pointer-events: none;
+}
+    /* EMOJIS Y TAMAÑO DE LOS FILTROS */
+
+.filtro-emoji {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.filtro-campo select,
+.filtro-campo input {
+  height: 34px !important;
+  font-size: 13px !important;
+  padding: 5px 8px 5px 42px !important;
+  box-sizing: border-box;
+}
+
+.filtro-campo svg {
+  display: none !important;
+}
   </style>
  
 </head>
@@ -988,7 +1021,7 @@ padding: 9px 12px 9px 50px;
   <main>
     <div class="filtros-panel">
 
-  <h2 class="filtros-titulo">
+  <h2 class="filtros-titulo">🧰 Filtros</h2>
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3 4h18l-7 9v6l-4 2v-8L3 4z"/>
     </svg>
@@ -997,12 +1030,9 @@ padding: 9px 12px 9px 50px;
 
   <div class="filtros">
 
-    <div class="filtro-campo">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 22s8-7.5 8-13a8 8 0 1 0-16 0c0 5.5 8 13 8 13z"/>
-        <circle cx="12" cy="9" r="2.5"/>
-      </svg>
-      <select id="provincia">
+   <div class="filtro-campo">
+  <span class="filtro-emoji">📍</span>
+  <select id="provincia">
         <option value="">Todas las provincias</option>
         <option value="Valencia">Valencia</option>
         <option value="Alicante">Alicante</option>
@@ -1011,21 +1041,16 @@ padding: 9px 12px 9px 50px;
       </select>
     </div>
 
-    <div class="filtro-campo">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 21h18M5 21V7h9v14M14 11h5v10M8 10h3M8 14h3M8 18h3M17 14h1M17 17h1M8 4h3v3H8z"/>
-      </svg>
-      <select id="localidad">
+   <div class="filtro-campo">
+  <span class="filtro-emoji">🏙️</span>
+  <select id="localidad">
         <option value="">Todas las localidades</option>
       </select>
     </div>
 
     <div class="filtro-campo">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 16c3-1 5-3 7-7l3 2c2 1 4 2 7 2l1 4c-4 2-9 3-14 2l-4-1z"/>
-        <path d="M7 17h2M11 16h2M15 15h2"/>
-      </svg>
-      <select id="tipo">
+  <span class="filtro-emoji">👟</span>
+  <select id="tipo">
         <option value="">Todos los tipos</option>
         <option value="Asfalto">Asfalto</option>
         <option value="Trail">Trail</option>
@@ -1033,21 +1058,14 @@ padding: 9px 12px 9px 50px;
     </div>
 
     <div class="filtro-campo">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="10.5" cy="10.5" r="6.5"/>
-        <path d="m16 16 5 5"/>
-      </svg>
-      <input id="busqueda" type="search" placeholder="Buscar carrera...">
-    </div>
+  <span class="filtro-emoji">🔎</span>
+  <input id="busqueda" type="search" placeholder="Buscar carrera...">
+</div>
 
   </div>
 
  <button type="button" id="buscarFiltros" class="boton-buscar">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="10.5" cy="10.5" r="6.5"/>
-    <path d="m16 16 5 5"/>
-  </svg>
-  Buscar
+  🔎 Buscar
 </button>
 
 <button type="button" id="limpiarFiltros" class="boton-limpiar">
