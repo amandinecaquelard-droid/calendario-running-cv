@@ -1321,19 +1321,8 @@ const lista = document.getElementById("eventos");
     return f.getFullYear() === año && f.getMonth() === mes;
   })
   .sort((a, b) => a.fecha.localeCompare(b.fecha));
-    if (
-      busqueda.value.trim() ||
-      localidad.value ||
-      provincia.value ||
-      tipo.value
-    ) {
-      return true;
-    }
-
-    const f = new Date(c.fecha + "T12:00:00");
-    return f.getFullYear() === año && f.getMonth() === mes;
-  })
-  .sort((a, b) => a.fecha.localeCompare(b.fecha));
+      
+    
 
       const grupos = {};
 
