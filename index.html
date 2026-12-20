@@ -1301,11 +1301,26 @@ el.appendChild(etiqueta);
 const lista = document.getElementById("eventos");
       lista.innerHTML = "";
 
-     const mesCarreras = filtradas
-           if (diaSeleccionado) {
+ const mesCarreras = filtradas
+  .filter(c => {
+
+    if (diaSeleccionado) {
       return c.fecha === diaSeleccionado;
     }
-  .filter(c => {
+
+    if (
+      busqueda.value.trim() ||
+      localidad.value ||
+      provincia.value ||
+      tipo.value
+    ) {
+      return true;
+    }
+
+    const f = new Date(c.fecha + "T12:00:00");
+    return f.getFullYear() === año && f.getMonth() === mes;
+  })
+  .sort((a, b) => a.fecha.localeCompare(b.fecha));
     if (
       busqueda.value.trim() ||
       localidad.value ||
