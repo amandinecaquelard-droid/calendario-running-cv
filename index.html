@@ -1009,6 +1009,27 @@ padding: 9px 12px 9px 50px;
 .filtro-campo svg {
   display: none !important;
 }
+    /* AJUSTE FINAL DE LOS FILTROS */
+.filtros {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px 8px !important;
+}
+
+#provincia,
+#localidad,
+#tipo,
+#busqueda {
+  height: 36px !important;
+  min-height: 36px !important;
+  margin-bottom: 0 !important;
+  padding: 5px 6px 5px 36px !important;
+  font-size: 12px !important;
+}
+
+.filtro-emoji {
+  left: 10px;
+  font-size: 14px;
+}
   </style>
  
 </head>
