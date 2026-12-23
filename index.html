@@ -1491,9 +1491,7 @@ const carrerasDelDia = filtradas.filter(c => {
           return f.getFullYear() === año &&
             f.getMonth() === mes && f.getDate() === dia;
         });
-el.addEventListener("click", (evento) => {
-  if (evento.target !== el && evento.target !== numero) return;
-
+el.addEventListener("click", () => {
   diaSeleccionado = `${año}-${String(mes + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
 
   dibujar();
@@ -1502,73 +1500,32 @@ el.addEventListener("click", (evento) => {
     behavior: "smooth"
   });
 });
-        const nombresMostrados = new Set();
 
-        carrerasDelDia.forEach(c => {
-          const nombreNormalizado = c.nombre.trim().toLowerCase();
+const nombresMostrados = new Set();
 
-          if (nombresMostrados.has(nombreNormalizado)) return;
-          nombresMostrados.add(nombreNormalizado);
+carrerasDelDia.forEach(c => {
+  const nombreNormalizado = c.nombre.trim().toLowerCase();
 
-         const etiqueta = document.createElement("span");
-etiqueta.className = c.tipo.trim().toLowerCase() === "trail"
-  ? "carrera carrera-trail"
-  : "carrera carrera-asfalto";
+  if (nombresMostrados.has(nombreNormalizado)) return;
+  nombresMostrados.add(nombreNormalizado);
 
-etiqueta.textContent = c.nombre;
-etiqueta.style.cursor = "pointer";
+  const punto = document.createElement("span");
 
-etiqueta.addEventListener("click", () => {
-  document.getElementById("detalleNombre").textContent = c.nombre;
+  punto.style.display = "inline-block";
+  punto.style.width = "8px";
+  punto.style.height = "8px";
+  punto.style.borderRadius = "50%";
+  punto.style.margin = "2px";
+  punto.style.backgroundColor =
+    c.tipo.trim().toLowerCase() === "trail"
+      ? "#e58b32"
+      : "#287a55";
 
-  const tipoDetalle = document.getElementById("detalleTipo");
-  tipoDetalle.className = "tipo-carrera " +
-    (c.tipo.trim().toLowerCase() === "trail"
-      ? "tipo-trail"
-      : "tipo-asfalto");
-  tipoDetalle.textContent = c.tipo;
+  punto.title = c.nombre;
+  punto.setAttribute("aria-label", c.nombre);
 
-  const fechaDetalle = new Date(c.fecha + "T12:00:00");
-  document.getElementById("detalleFecha").textContent =
-    "📅 " + fechaDetalle.toLocaleDateString("es-ES");
-
-  const detalleLocalidad = document.getElementById("detalleLocalidad");
-detalleLocalidad.innerHTML = "📍 ";
-detalleLocalidad.appendChild(
-  crearEnlaceLocalidad(c.localidad, c.provincia)
-);
-detalleLocalidad.appendChild(
-  document.createTextNode(" (" + c.provincia + ")")
-);
-
-  const distancias = filtradas
-    .filter(x =>
-      x.fecha === c.fecha &&
-      x.nombre.trim().toLowerCase() === c.nombre.trim().toLowerCase()
-    )
-    .map(x => x.distancia)
-    .filter((d, i, arr) => d && arr.indexOf(d) === i);
-
-  document.getElementById("detalleDistancia").textContent =
-    "🏁 Distancias: " + (distancias.join(" · ") || "No especificadas");
-
-  const enlace = document.getElementById("detalleEnlace");
-
-  if (c.enlace) {
-    enlace.href = c.enlace;
-    enlace.style.display = "inline-block";
-  } else {
-    enlace.style.display = "none";
-  }
-
-  document.getElementById("ventanaCarrera").style.display = "flex";
+  el.appendChild(punto);
 });
-
-el.appendChild(etiqueta);
-        });
-
-        calendario.appendChild(el);
-      }
 
       
 const lista = document.getElementById("eventos");
