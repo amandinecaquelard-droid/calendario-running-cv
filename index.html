@@ -133,18 +133,32 @@ header p {
   letter-spacing: 0.3px;
 }
 
- .casilla {
- background: white;
-border: 1px solid #e0e7e2;
-  border-radius: 8px;
-  min-height: 65px;
-  padding: 5px 3px;
+.casilla {
+  background: white;
+  border: 1px solid #e0e7e2;
+  border-radius: 7px;
+  min-height: 52px;
+  padding: 5px 2px;
   font-size: 12px;
   overflow: hidden;
+  text-align: center;
+  cursor: pointer;
 }
 
-    .casilla.vacia { background: transparent; border: 0; }
-    .numero { font-weight: bold; margin-bottom: 5px; }
+.casilla.vacia {
+  background: transparent;
+  border: 0;
+}
+
+.numero {
+  font-weight: 800;
+  font-size: 15px;
+  color: #26352f;
+  text-align: center;
+  margin: 0 0 5px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e9eee9;
+}
 
    .carrera {
   display: block;
@@ -234,11 +248,13 @@ border: 1px solid #e0e7e2;
       font-size: 12px;
     }
 
-    @media (max-width: 550px) {
-
   .casilla {
-    min-height: 75px;
-    padding: 5px 3px;
+    min-height: 52px;
+    padding: 5px 2px;
+  }
+
+  .numero {
+    font-size: 14px;
   }
 
 .carrera {
