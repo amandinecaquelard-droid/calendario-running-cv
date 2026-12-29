@@ -1340,6 +1340,66 @@ function normalizarFecha(valor) {
 
   return valor;
 }
+
+function descargarCalendario(c) {
+  const fechaICS = c.fecha.replace(/-/g, "");
+  const escapar = texto => String(texto || "")
+    .replace(/\\/g, "\\\\")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\n/g, "\\n");
+
+  const inicio = c.hora && /^\d{2}:\d{2}$/.test(c.hora)
+    ? `DTSTART:${fechaICS}T${c.hora.replace(":", "")}00`
+    : `DTSTART;VALUE=DATE:${fechaICS}`;
+
+  let fin = "";
+
+  if (!c.hora || !/^\d{2}:\d{2}$/.test(c.hora)) {
+    const siguiente = new Date(c.fecha + "T12:00:00");
+    siguiente.setDate(siguiente.getDate() + 1);
+    const fechaFin = siguiente.toISOString().slice(0, 10).replace(/-/g, "");
+    fin = `DTEND;VALUE=DATE:${fechaFin}\r\n`;
+  }
+
+  const ubicacion = [c.localidad, c.provincia, "España"]
+    .filter(Boolean).join(", ");
+
+  const descripcion = [
+    c.tipo,
+    c.distancia ? "Distancias: " + c.distancia : ""
+  ].filter(Boolean).join(" · ");
+
+  const contenido = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Calendario Running CV//ES",
+    "BEGIN:VEVENT",
+    "UID:" + Date.now() + "@calendariorunningcv",
+    "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""),
+    inicio,
+    fin.trimEnd(),
+    "SUMMARY:" + escapar(c.nombre),
+    "LOCATION:" + escapar(ubicacion),
+    "DESCRIPTION:" + escapar(descripcion),
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].filter(Boolean).join("\r\n");
+
+  const archivo = new Blob([contenido], {
+    type: "text/calendar;charset=utf-8"
+  });
+
+  const enlace = document.createElement("a");
+  enlace.href = URL.createObjectURL(archivo);
+  enlace.download = "carrera-" + fechaICS + ".ics";
+  enlace.click();
+
+  URL.revokeObjectURL(enlace.href);
+}
+
+
+    
     function crearEnlaceLocalidad(localidad, provincia) {
   const enlace = document.createElement("a");
 
