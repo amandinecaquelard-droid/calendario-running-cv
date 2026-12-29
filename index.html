@@ -1765,7 +1765,21 @@ if (c.hora) {
     a.textContent = "Información e inscripciones →";
     el.appendChild(a);
   }
+  // Botón para añadir la carrera al calendario del móvil
+  const botonCalendario = document.createElement("button");
+  botonCalendario.type = "button";
+  botonCalendario.textContent = "📅 Añadir a calendario";
+  botonCalendario.style.width = "100%";
+  botonCalendario.style.marginTop = "10px";
 
+  botonCalendario.addEventListener("click", () => {
+    descargarCalendario({
+      ...c,
+      distancia: c.distancias.join(" · ")
+    });
+  });
+
+  el.appendChild(botonCalendario);
   lista.appendChild(el);
 });
 
