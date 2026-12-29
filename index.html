@@ -1714,16 +1714,29 @@ carrerasAgrupadas.forEach(c => {
   botonCalendario.style.cursor = "pointer";
 botonCalendario.style.display = "inline-block";
 
-  botonCalendario.addEventListener("click", () => {
-    const fechaEvento = c.fecha.replace(/-/g, "");
-    const hora = c.hora && /^\d{2}:\d{2}$/.test(c.hora)
-      ? c.hora.replace(":", "")
-      : "";
+botonCalendario.addEventListener("click", () => {
+  const fechaEvento = c.fecha.replace(/-/g, "");
 
-    let fechas;
+  // Reconocer distintos formatos de hora
+  const horaTexto = String(c.hora || "").trim();
+  const coincidencia = horaTexto.match(
+    /^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/i
+  );
 
-    if (hora) {
-      const inicio = new Date(c.fecha + "T" + c.hora + ":00");
+  let fechas;
+
+  if (coincidencia) {
+    let horas = Number(coincidencia[1]);
+    const minutos = Number(coincidencia[2]);
+    const ampm = coincidencia[3]?.toUpperCase();
+
+    if (ampm === "PM" && horas < 12) horas += 12;
+    if (ampm === "AM" && horas === 12) horas = 0;
+
+    if (horas <= 23 && minutos <= 59) {
+      const [año, mes, dia] = c.fecha.split("-").map(Number);
+
+      const inicio = new Date(año, mes - 1, dia, horas, minutos);
       const fin = new Date(inicio.getTime() + 60 * 60 * 1000);
 
       const formato = fecha => {
@@ -1735,26 +1748,30 @@ botonCalendario.style.display = "inline-block";
       };
 
       fechas = formato(inicio) + "/" + formato(fin);
-    } else {
-      const siguiente = new Date(c.fecha + "T12:00:00");
-      siguiente.setDate(siguiente.getDate() + 1);
-      const fin = siguiente.toISOString().slice(0, 10).replace(/-/g, "");
-      fechas = fechaEvento + "/" + fin;
     }
+  }
 
-    const parametros = new URLSearchParams({
-      action: "TEMPLATE",
-      text: c.nombre,
-      dates: fechas,
-      details: c.tipo + " · Distancias: " + c.distancias.join(" · "),
-      location: [c.localidad, c.provincia, "España"].filter(Boolean).join(", ")
-    });
+  // Si no hay una hora válida, crear evento de día completo
+  if (!fechas) {
+    const siguiente = new Date(c.fecha + "T12:00:00");
+    siguiente.setDate(siguiente.getDate() + 1);
+    const fin = siguiente.toISOString().slice(0, 10).replace(/-/g, "");
+    fechas = fechaEvento + "/" + fin;
+  }
 
-    window.open(
-      "https://calendar.google.com/calendar/render?" + parametros.toString(),
-      "_blank"
-    );
+  const parametros = new URLSearchParams({
+    action: "TEMPLATE",
+    text: c.nombre,
+    dates: fechas,
+    details: c.tipo + " · Distancias: " + c.distancias.join(" · "),
+    location: [c.localidad, c.provincia, "España"].filter(Boolean).join(", ")
   });
+
+  window.open(
+    "https://calendar.google.com/calendar/render?" + parametros.toString(),
+    "_blank"
+  );
+});
 
  tituloZona.appendChild(botonCalendario);
   lista.appendChild(el);
