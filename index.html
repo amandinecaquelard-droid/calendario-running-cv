@@ -1562,7 +1562,14 @@ const fechaHoy = hoy.getFullYear() + "-" +
 
 const mesCarreras = filtradas
   .filter(c => {
-    if (c.fecha < fechaHoy) return false;
+  if (
+  c.fecha < fechaHoy &&
+  !diaSeleccionado &&
+  !busqueda.value.trim() &&
+  !localidad.value &&
+  !provincia.value &&
+  !tipo.value
+) return false;
 
     if (diaSeleccionado) {
       return c.fecha === diaSeleccionado;
