@@ -1773,10 +1773,45 @@ if (c.hora) {
   botonCalendario.style.marginTop = "10px";
 
   botonCalendario.addEventListener("click", () => {
-    descargarCalendario({
-      ...c,
-      distancia: c.distancias.join(" · ")
+    const fechaEvento = c.fecha.replace(/-/g, "");
+    const hora = c.hora && /^\d{2}:\d{2}$/.test(c.hora)
+      ? c.hora.replace(":", "")
+      : "";
+
+    let fechas;
+
+    if (hora) {
+      const inicio = new Date(c.fecha + "T" + c.hora + ":00");
+      const fin = new Date(inicio.getTime() + 60 * 60 * 1000);
+
+      const formato = fecha => {
+        return fecha.getFullYear() +
+          String(fecha.getMonth() + 1).padStart(2, "0") +
+          String(fecha.getDate()).padStart(2, "0") + "T" +
+          String(fecha.getHours()).padStart(2, "0") +
+          String(fecha.getMinutes()).padStart(2, "0") + "00";
+      };
+
+      fechas = formato(inicio) + "/" + formato(fin);
+    } else {
+      const siguiente = new Date(c.fecha + "T12:00:00");
+      siguiente.setDate(siguiente.getDate() + 1);
+      const fin = siguiente.toISOString().slice(0, 10).replace(/-/g, "");
+      fechas = fechaEvento + "/" + fin;
+    }
+
+    const parametros = new URLSearchParams({
+      action: "TEMPLATE",
+      text: c.nombre,
+      dates: fechas,
+      details: c.tipo + " · Distancias: " + c.distancias.join(" · "),
+      location: [c.localidad, c.provincia, "España"].filter(Boolean).join(", ")
     });
+
+    window.open(
+      "https://calendar.google.com/calendar/render?" + parametros.toString(),
+      "_blank"
+    );
   });
 
   el.appendChild(botonCalendario);
