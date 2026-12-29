@@ -1769,8 +1769,16 @@ if (c.hora) {
   const botonCalendario = document.createElement("button");
   botonCalendario.type = "button";
   botonCalendario.textContent = "📅 Añadir a calendario";
-  botonCalendario.style.width = "100%";
+   botonCalendario.style.width = "auto";
   botonCalendario.style.marginTop = "10px";
+  botonCalendario.style.padding = "9px 14px";
+  botonCalendario.style.backgroundColor = "#ffffff";
+  botonCalendario.style.color = "#173f35";
+  botonCalendario.style.border = "1px solid #cbd8d0";
+  botonCalendario.style.borderRadius = "6px";
+  botonCalendario.style.fontWeight = "bold";
+  botonCalendario.style.cursor = "pointer";
+  botonCalendario.style.display = "block";
 
   botonCalendario.addEventListener("click", () => {
     const fechaEvento = c.fecha.replace(/-/g, "");
