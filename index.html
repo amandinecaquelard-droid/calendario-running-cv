@@ -1717,19 +1717,21 @@ carrerasAgrupadas.forEach(c => {
   tituloZona.appendChild(titulo);
 
   const pLocalidad = document.createElement("p");
+  pLocalidad.appendChild(document.createTextNode("📍 "));
   pLocalidad.appendChild(
     crearEnlaceLocalidad(c.localidad, c.provincia)
   );
   pLocalidad.appendChild(
     document.createTextNode(" · " + c.provincia)
   );
-if (c.hora) {
-  const pHora = document.createElement("p");
-  pHora.textContent = "🕘 Hora de salida: " + c.hora;
-  tituloZona.appendChild(pHora);
-}
-  
+
   tituloZona.appendChild(pLocalidad);
+
+  if (c.hora) {
+    const pHora = document.createElement("p");
+    pHora.textContent = "🕒 Hora de salida: " + c.hora;
+    tituloZona.appendChild(pHora);
+  }
 
   cabecera.appendChild(bloqueFecha);
   cabecera.appendChild(tituloZona);
@@ -1778,7 +1780,7 @@ if (c.hora) {
   botonCalendario.style.borderRadius = "6px";
   botonCalendario.style.fontWeight = "bold";
   botonCalendario.style.cursor = "pointer";
-  botonCalendario.style.display = "block";
+botonCalendario.style.display = "inline-block";
 
   botonCalendario.addEventListener("click", () => {
     const fechaEvento = c.fecha.replace(/-/g, "");
@@ -1822,7 +1824,7 @@ if (c.hora) {
     );
   });
 
-  el.appendChild(botonCalendario);
+ tituloZona.appendChild(botonCalendario);
   lista.appendChild(el);
 });
 
