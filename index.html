@@ -1410,7 +1410,7 @@ async function cargarCarreras() {
         tipo: obtener("Tipo"),
         distancia: obtener("Distancia"),
         enlace: obtener("Enlace"),
-              observaciones: obtener("Observaciones")
+              hora: obtener("Hora")
       });
     });
 
@@ -1663,6 +1663,12 @@ carrerasAgrupadas.forEach(c => {
   pLocalidad.appendChild(
     document.createTextNode(" · " + c.provincia)
   );
+if (c.hora) {
+  const pHora = document.createElement("p");
+  pHora.textContent = "🕘 Hora de salida: " + c.hora;
+  tituloZona.appendChild(pHora);
+}
+  
   tituloZona.appendChild(pLocalidad);
 
   cabecera.appendChild(bloqueFecha);
