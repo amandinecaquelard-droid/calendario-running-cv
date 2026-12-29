@@ -1555,12 +1555,14 @@ carrerasDelDia.forEach(c => {
 const lista = document.getElementById("eventos");
       lista.innerHTML = "";
 
- const hoyFecha = new Date();
-hoyFecha.setHours(0, 0, 0, 0);
+const hoy = new Date();
+const fechaHoy = hoy.getFullYear() + "-" +
+  String(hoy.getMonth() + 1).padStart(2, "0") + "-" +
+  String(hoy.getDate()).padStart(2, "0");
 
 const mesCarreras = filtradas
   .filter(c => {
-    if (c.fecha < hoyFecha.toISOString().slice(0, 10)) return false;
+    if (c.fecha < fechaHoy) return false;
 
     if (diaSeleccionado) {
       return c.fecha === diaSeleccionado;
